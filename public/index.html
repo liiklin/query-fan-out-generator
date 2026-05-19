@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Query Fan-Out Generator | 生成 AI 搜索可能拆出的子查询</title>
+    <meta
+      name="description"
+      content="输入一个核心问题、主题词或搜索意图，快速生成 AI 搜索场景下可能扩展出的结构化子查询，用于内容规划、FAQ 设计与页面结构拆解。"
+    />
+    <link rel="canonical" href="https://queryfanout.toolchapter.com/" />
+    <meta property="og:title" content="Query Fan-Out Generator" />
+    <meta
+      property="og:description"
+      content="面向 SEO、GEO、内容团队与独立站运营者的 query fan-out 单点工具，帮助你看清 AI 搜索可能展开的子问题结构。"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="logo" href="/">Query Fan-Out Generator</a>
+        <nav>
+          <a href="#tool">开始生成</a>
+          <a href="#scenarios">适用场景</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow">ToolChapter · Worker + Static Assets</p>
+          <h1>把一个核心问题拆成 AI 搜索可能并行展开的子查询</h1>
+          <p class="lede">
+            输入一个核心问题、主题词或搜索意图短语，系统会返回一组结构化的 query fan-out，帮助你判断内容覆盖分支、FAQ 结构、页面层级与研究方向。
+          </p>
+          <div class="hero-points">
+            <span>单输入框</span>
+            <span>结构化结果</span>
+            <span>可直接复制</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-label">适合谁</div>
+          <ul>
+            <li>SEO / GEO 从业者</li>
+            <li>内容团队与编辑</li>
+            <li>独立站运营者</li>
+            <li>AI 搜索可见性研究者</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="tool" class="container tool-section two-column">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">核心流程</p>
+            <h2>输入 1 个问题 → 返回 4 组 fan-out 子查询</h2>
+          </div>
+
+          <form id="fanout-form" class="tool-card">
+            <label for="seedQuery">核心问题 / 主题词 / 搜索意图</label>
+            <textarea
+              id="seedQuery"
+              name="seedQuery"
+              rows="8"
+              maxlength="200"
+              placeholder="例如：如何围绕 technical SEO 做 AI 搜索内容布局？"
+              required
+            ></textarea>
+            <div class="tool-meta">
+              <span id="charCount">0 / 200</span>
+              <span>单次输入，单次生成</span>
+            </div>
+
+            <button type="submit" id="submitBtn">生成 query fan-out</button>
+            <p class="helper">
+              这不是通用 AI 聊天工具。输出重点是“AI 搜索系统可能会把这个问题继续拆成什么子查询”，便于你做内容覆盖、FAQ 设计、标题层级整理与研究方向拆解。
+            </p>
+          </form>
+        </div>
+
+        <section class="results-card" aria-live="polite">
+          <div class="results-head">
+            <div>
+              <h3>生成结果</h3>
+              <p id="statusText">还没有生成结果。</p>
+            </div>
+            <button type="button" class="secondary-button" id="copyAllBtn" hidden>复制全部结果</button>
+          </div>
+          <div id="overview" class="overview-card" hidden></div>
+          <div id="results" class="results-list"></div>
+        </section>
+      </section>
+
+      <section id="scenarios" class="container feature-strip">
+        <div>
+          <h3>这个工具能帮你做什么</h3>
+          <p>判断主题覆盖面、规划 FAQ、补齐标题层级、推导子页面方向、研究 AI 搜索下的意图分叉。</p>
+        </div>
+        <div>
+          <h3>这个工具不做什么</h3>
+          <p>不做通用聊天，不抓取 SERP，不返回搜索量/难度数据，也不是完整 SEO 平台或关键词系统。</p>
+        </div>
+      </section>
+
+      <section class="container use-cases">
+        <div class="section-head">
+          <p class="eyebrow">输出含义</p>
+          <h2>如何使用 fan-out 结果</h2>
+        </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <h3>内容规划</h3>
+            <p>把每组子查询变成内容模块、文章段落、栏目页或研究提纲。</p>
+          </article>
+          <article class="case-card">
+            <h3>FAQ 设计</h3>
+            <p>从澄清类、风险类查询里提炼用户追问，补足真实问答结构。</p>
+          </article>
+          <article class="case-card">
+            <h3>页面结构</h3>
+            <p>把执行类与比较类查询转成 H2/H3 结构，减少页面覆盖盲区。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="container faq">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>常见问题</h2>
+        </div>
+        <details open>
+          <summary>这个结果代表真实搜索引擎已经执行过这些查询吗？</summary>
+          <p>不是。它表示围绕你的核心问题，AI 搜索系统“很可能会并行展开的子查询方向”，用于帮助你理解覆盖面，而不是返回真实抓取数据。</p>
+        </details>
+        <details>
+          <summary>结果适合拿去做什么？</summary>
+          <p>适合直接用于内容规划、FAQ 设计、标题层级整理、研究问题拆解，以及 AI 搜索内容可见性分析。</p>
+        </details>
+        <details>
+          <summary>需要账号或历史记录吗？</summary>
+          <p>不需要。首版只做单次输入、单次生成，不包含账号体系、项目保存或团队协作。</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <p>Built for AI search coverage planning on Cloudflare.</p>
+        <a href="https://toolchapter.com/" rel="noopener noreferrer">ToolChapter</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
