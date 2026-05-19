@@ -1,0 +1,17 @@
+{
+  "name": "query-fan-out-generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare-first query fan-out generator with static landing UI and a minimal Worker API.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "node --check src/worker.js && node --check public/app.js && echo 'worker.js: syntax OK' && echo 'app.js: syntax OK' && echo 'All checks passed'",
+    "preview": "wrangler dev --local",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.90.1"
+  }
+}

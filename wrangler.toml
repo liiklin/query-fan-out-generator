@@ -1,0 +1,19 @@
+name = "query-fan-out-generator"
+main = "src/worker.js"
+compatibility_date = "2026-05-19"
+workers_dev = true
+
+[assets]
+directory = "public"
+binding = "STATIC_ASSETS"
+
+[[routes]]
+pattern = "queryfanout.toolchapter.com/*"
+zone_name = "toolchapter.com"
+
+[observability]
+enabled = true
+
+[vars]
+APP_NAME = "Query Fan-Out Generator"
+PUBLIC_BASE_URL = "https://queryfanout.toolchapter.com"
